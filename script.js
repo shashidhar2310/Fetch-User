@@ -2,7 +2,6 @@ const container = document.getElementById("userContainer");
 const statusText = document.getElementById("status");
 const reloadBtn = document.getElementById("reloadBtn");
 
-// List of APIs
 const apis = [
     {
         url: "https://jsonplaceholder.typicode.com/users",
@@ -18,7 +17,6 @@ const apis = [
     }
 ];
 
-// Function to get random API
 function getRandomAPI() {
     return apis[Math.floor(Math.random() * apis.length)];
 }
@@ -41,7 +39,6 @@ async function fetchData() {
 
         statusText.textContent = `Loaded: ${api.type.toUpperCase()} API`;
 
-        // Display Users
         if (api.type === "users") {
             data.forEach(user => {
                 const div = document.createElement("div");
@@ -57,7 +54,6 @@ async function fetchData() {
             });
         }
 
-        // Display Posts
         else if (api.type === "posts") {
             data.slice(0, 10).forEach(post => {
                 const div = document.createElement("div");
@@ -72,7 +68,6 @@ async function fetchData() {
             });
         }
 
-        // Display Todos
         else if (api.type === "todos") {
             data.slice(0, 10).forEach(todo => {
                 const div = document.createElement("div");
@@ -93,8 +88,6 @@ async function fetchData() {
     }
 }
 
-// Reload button
 reloadBtn.addEventListener("click", fetchData);
 
-// Initial load
 fetchData();
